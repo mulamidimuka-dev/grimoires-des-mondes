@@ -6,6 +6,7 @@ var _radius := 55.0
 
 func _ready() -> void:
     custom_minimum_size = Vector2(150, 150)
+    size = Vector2(150, 150)
     mouse_filter = Control.MOUSE_FILTER_STOP
 
 func _gui_input(event: InputEvent) -> void:
