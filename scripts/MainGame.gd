@@ -368,10 +368,10 @@ func _enemy_ai(delta: float) -> void:
         if not is_instance_valid(e):
             enemies.erase(e)
             continue
-        var d := player.global_position - e.global_position
+        var d: Vector3 = player.global_position - e.global_position
         d.y = 0
         if d.length() > 1.5:
-            var dir := d.normalized()
+            var dir: Vector3 = d.normalized()
             e.velocity.x = dir.x * 2.6
             e.velocity.z = dir.z * 2.6
             e.rotation.y = atan2(-dir.x, -dir.z)
@@ -398,7 +398,7 @@ func _attack() -> void:
     var forward := -player.global_transform.basis.z
     for e in enemies.duplicate():
         if is_instance_valid(e):
-            var d := e.global_position - player.global_position
+            var d: Vector3 = e.global_position - player.global_position
             d.y = 0
             if d.length() < 3.2 and forward.dot(d.normalized()) > 0.1:
                 _damage(e, 115.0)
