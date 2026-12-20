@@ -71,10 +71,13 @@ jobs:
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           EOF
+      - name: Parse-check gameplay script
+        run: godot --headless --path . --check-only --script res://scripts/MainGame.gd
       - name: Import and validate Godot project
         run: |
           godot --headless --editor --path . --import --quit
           godot --headless --editor --path . --quit
+          godot --headless --path . --quit-after 5
       - name: Export APK and checksum
         shell: bash
         run: |
